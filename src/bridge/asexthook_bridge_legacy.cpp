@@ -51,12 +51,12 @@ public:
         void*                                                                                                     userData,
         std::int32_t                                                                                              altitude) noexcept override
     {
-        return m_traceAttackHooks.Register(callback, userData, altitude);
+        return m_TraceAttackHooks.Register(callback, userData, altitude);
     }
 
     bool UnregisterTraceAttackHook(HookHandle handle) noexcept override
     {
-        return m_traceAttackHooks.Unregister(handle);
+        return m_TraceAttackHooks.Unregister(handle);
     }
 
     HookHandle RegisterBreakableTakeDamageHook(
@@ -64,12 +64,12 @@ public:
         void*                                                          userData,
         std::int32_t                                                   altitude) noexcept override
     {
-        return m_breakableTakeDamageHooks.Register(callback, userData, altitude);
+        return m_BreakableTakeDamageHooks.Register(callback, userData, altitude);
     }
 
     bool UnregisterBreakableTakeDamageHook(HookHandle handle) noexcept override
     {
-        return m_breakableTakeDamageHooks.Unregister(handle);
+        return m_BreakableTakeDamageHooks.Unregister(handle);
     }
 
     HookHandle RegisterBreakableKilledHook(
@@ -77,12 +77,12 @@ public:
         void*                                        userData,
         std::int32_t                                 altitude) noexcept override
     {
-        return m_breakableKilledHooks.Register(callback, userData, altitude);
+        return m_BreakableKilledHooks.Register(callback, userData, altitude);
     }
 
     bool UnregisterBreakableKilledHook(HookHandle handle) noexcept override
     {
-        return m_breakableKilledHooks.Unregister(handle);
+        return m_BreakableKilledHooks.Unregister(handle);
     }
 
     HookHandle RegisterPlayerTakeDamageHook(
@@ -90,12 +90,12 @@ public:
         void*                                                          userData,
         std::int32_t                                                   altitude) noexcept override
     {
-        return m_playerTakeDamageHooks.Register(callback, userData, altitude);
+        return m_PlayerTakeDamageHooks.Register(callback, userData, altitude);
     }
 
     bool UnregisterPlayerTakeDamageHook(HookHandle handle) noexcept override
     {
-        return m_playerTakeDamageHooks.Unregister(handle);
+        return m_PlayerTakeDamageHooks.Unregister(handle);
     }
 
     HookHandle RegisterPlayerTakeHealthHook(
@@ -103,12 +103,12 @@ public:
         void*                                        userData,
         std::int32_t                                 altitude) noexcept override
     {
-        return m_playerTakeHealthHooks.Register(callback, userData, altitude);
+        return m_PlayerTakeHealthHooks.Register(callback, userData, altitude);
     }
 
     bool UnregisterPlayerTakeHealthHook(HookHandle handle) noexcept override
     {
-        return m_playerTakeHealthHooks.Unregister(handle);
+        return m_PlayerTakeHealthHooks.Unregister(handle);
     }
 
     HookHandle RegisterEntityRelationshipHook(
@@ -116,12 +116,12 @@ public:
         void*                                   userData,
         std::int32_t                            altitude) noexcept override
     {
-        return m_entityRelationshipHooks.Register(callback, userData, altitude);
+        return m_EntityRelationshipHooks.Register(callback, userData, altitude);
     }
 
     bool UnregisterEntityRelationshipHook(HookHandle handle) noexcept override
     {
-        return m_entityRelationshipHooks.Unregister(handle);
+        return m_EntityRelationshipHooks.Unregister(handle);
     }
 
     HookHandle RegisterGrappleGetMonsterTypeHook(
@@ -129,32 +129,32 @@ public:
         void*                             userData,
         std::int32_t                      altitude) noexcept override
     {
-        return m_grappleGetMonsterTypeHooks.Register(callback, userData, altitude);
+        return m_GrappleGetMonsterTypeHooks.Register(callback, userData, altitude);
     }
 
     bool UnregisterGrappleGetMonsterTypeHook(HookHandle handle) noexcept override
     {
-        return m_grappleGetMonsterTypeHooks.Unregister(handle);
+        return m_GrappleGetMonsterTypeHooks.Unregister(handle);
     }
 
     void ClearHooks() noexcept
     {
-        m_traceAttackHooks.Clear();
-        m_breakableTakeDamageHooks.Clear();
-        m_breakableKilledHooks.Clear();
-        m_playerTakeDamageHooks.Clear();
-        m_playerTakeHealthHooks.Clear();
-        m_entityRelationshipHooks.Clear();
-        m_grappleGetMonsterTypeHooks.Clear();
+        m_TraceAttackHooks.Clear();
+        m_BreakableTakeDamageHooks.Clear();
+        m_BreakableKilledHooks.Clear();
+        m_PlayerTakeDamageHooks.Clear();
+        m_PlayerTakeHealthHooks.Clear();
+        m_EntityRelationshipHooks.Clear();
+        m_GrappleGetMonsterTypeHooks.Clear();
     }
 
-    CHookChainHost<void, EntityTraceAttackKind, void*, edict_s*, entvars_s*, float, const float*, void*, int> m_traceAttackHooks;
-    CHookChainHost<int, void*, entvars_s*, entvars_s*, float, int>                                            m_breakableTakeDamageHooks;
-    CHookChainHost<void, void*, entvars_s*, int>                                                              m_breakableKilledHooks;
-    CHookChainHost<int, void*, entvars_s*, entvars_s*, float, int>                                            m_playerTakeDamageHooks;
-    CHookChainHost<bool, void*, float, int, int>                                                              m_playerTakeHealthHooks;
-    CHookChainHost<int, void*, void*, bool>                                                                   m_entityRelationshipHooks;
-    CHookChainHost<int, void*, void*>                                                                         m_grappleGetMonsterTypeHooks;
+    CHookChainHost<void, EntityTraceAttackKind, void*, edict_s*, entvars_s*, float, const float*, void*, int> m_TraceAttackHooks;
+    CHookChainHost<int, void*, entvars_s*, entvars_s*, float, int>                                            m_BreakableTakeDamageHooks;
+    CHookChainHost<void, void*, entvars_s*, int>                                                              m_BreakableKilledHooks;
+    CHookChainHost<int, void*, entvars_s*, entvars_s*, float, int>                                            m_PlayerTakeDamageHooks;
+    CHookChainHost<bool, void*, float, int, int>                                                              m_PlayerTakeHealthHooks;
+    CHookChainHost<int, void*, void*, bool>                                                                   m_EntityRelationshipHooks;
+    CHookChainHost<int, void*, void*>                                                                         m_GrappleGetMonsterTypeHooks;
 };
 
 CLegacyEntityHooksExt g_legacyHost;
@@ -180,7 +180,7 @@ bool        g_hooksInstalled = false;
 static void DispatchTraceAttack(EntityTraceAttackKind kind, HookSlot& slot, void* pThis, entvars_t* pevAttacker, float flDamage, vec3_t vecDir, TraceResult* ptr, int bitsDamageType)
 {
     const float dir[3] = {vecDir.x, vecDir.y, vecDir.z};
-    g_legacyHost.m_traceAttackHooks.InvokeWithOriginal(
+    g_legacyHost.m_TraceAttackHooks.InvokeWithOriginal(
         [](EntityTraceAttackKind k, void* ent, edict_s*, entvars_s* attacker, float dmg, const float* d, void* tr, int bits) {
             HookSlot* targetSlot = nullptr;
             switch (k)
@@ -245,7 +245,7 @@ static void SC_SERVER_DECL Detour_BreakableTraceAttack(void* pThis, SC_SERVER_DU
 
 static int SC_SERVER_DECL Detour_BreakableTakeDamage(void* pThis, SC_SERVER_DUMMYARG entvars_t* pevInflictor, entvars_t* pevAttacker, float flDamage, int bitsDamageType)
 {
-    return g_legacyHost.m_breakableTakeDamageHooks.InvokeWithOriginal(
+    return g_legacyHost.m_BreakableTakeDamageHooks.InvokeWithOriginal(
         [](void* ent, entvars_s* inflictor, entvars_s* attacker, float dmg, int bits) -> int {
             auto fn = reinterpret_cast<fnTakeDamage_t>(g_slots.BreakableTakeDamage.pfnOriginalCall);
             return fn ? fn(ent, ASEXTHOOK_PASS_ZERO_DUMMYARG inflictor, attacker, dmg, bits) : 0;
@@ -259,7 +259,7 @@ static int SC_SERVER_DECL Detour_BreakableTakeDamage(void* pThis, SC_SERVER_DUMM
 
 static void SC_SERVER_DECL Detour_BreakableKilled(void* pThis, SC_SERVER_DUMMYARG entvars_t* pevAttacker, int iGib)
 {
-    g_legacyHost.m_breakableKilledHooks.InvokeWithOriginal(
+    g_legacyHost.m_BreakableKilledHooks.InvokeWithOriginal(
         [](void* ent, entvars_s* attacker, int gib) {
             auto fn = reinterpret_cast<fnKilled_t>(g_slots.BreakableKilled.pfnOriginalCall);
             if (fn)
@@ -272,7 +272,7 @@ static void SC_SERVER_DECL Detour_BreakableKilled(void* pThis, SC_SERVER_DUMMYAR
 
 static int SC_SERVER_DECL Detour_PlayerPostTakeDamage(void* pThis, SC_SERVER_DUMMYARG entvars_t* pevInflictor, entvars_t* pevAttacker, float flDamage, int bitsDamageType)
 {
-    return g_legacyHost.m_playerTakeDamageHooks.InvokeWithOriginal(
+    return g_legacyHost.m_PlayerTakeDamageHooks.InvokeWithOriginal(
         [](void* player, entvars_s* inflictor, entvars_s* attacker, float dmg, int bits) -> int {
             auto fn = reinterpret_cast<fnTakeDamage_t>(g_slots.PlayerPostTakeDamage.pfnOriginalCall);
             return fn ? fn(player, ASEXTHOOK_PASS_ZERO_DUMMYARG inflictor, attacker, dmg, bits) : 0;
@@ -286,7 +286,7 @@ static int SC_SERVER_DECL Detour_PlayerPostTakeDamage(void* pThis, SC_SERVER_DUM
 
 static int SC_SERVER_DECL Detour_PlayerTakeHealth(void* pThis, SC_SERVER_DUMMYARG float flHealth, int bitsDamageType, int cap)
 {
-    const bool result = g_legacyHost.m_playerTakeHealthHooks.InvokeWithOriginal(
+    const bool result = g_legacyHost.m_PlayerTakeHealthHooks.InvokeWithOriginal(
         [](void* player, float hp, int bits, int healthCap) -> bool {
             auto fn = reinterpret_cast<fnTakeHealth_t>(g_slots.PlayerTakeHealth.pfnOriginalCall);
             return fn ? (fn(player, ASEXTHOOK_PASS_ZERO_DUMMYARG hp, bits, healthCap) != 0) : false;
@@ -300,7 +300,7 @@ static int SC_SERVER_DECL Detour_PlayerTakeHealth(void* pThis, SC_SERVER_DUMMYAR
 
 static int SC_SERVER_DECL Detour_IRelationship(void* pThis, SC_SERVER_DUMMYARG void* pOther, bool ignoreNoTarget)
 {
-    return g_legacyHost.m_entityRelationshipHooks.InvokeWithOriginal(
+    return g_legacyHost.m_EntityRelationshipHooks.InvokeWithOriginal(
         [](void* ent, void* other, bool ignore) -> int {
             auto fn = reinterpret_cast<fnIRelationship_t>(g_slots.IRelationship.pfnOriginalCall);
             return fn ? fn(ent, ASEXTHOOK_PASS_ZERO_DUMMYARG other, ignore) : 0;
@@ -312,7 +312,7 @@ static int SC_SERVER_DECL Detour_IRelationship(void* pThis, SC_SERVER_DUMMYARG v
 
 static int SC_SERVER_DECL Detour_GrappleGetMonsterType(void* pThis, SC_SERVER_DUMMYARG void* pEntity)
 {
-    return g_legacyHost.m_grappleGetMonsterTypeHooks.InvokeWithOriginal(
+    return g_legacyHost.m_GrappleGetMonsterTypeHooks.InvokeWithOriginal(
         [](void* grapple, void* ent) -> int {
             auto fn = reinterpret_cast<fnGrappleGetMonsterType_t>(g_slots.GrappleGetMonsterType.pfnOriginalCall);
             return fn ? fn(grapple, ASEXTHOOK_PASS_ZERO_DUMMYARG ent) : 0;
